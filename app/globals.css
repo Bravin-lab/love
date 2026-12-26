@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: #17121b; color: #fff8f4; font-family: "DM Sans", sans-serif; }
+button { font: inherit; }
+
+.scene {
+  position: relative; isolation: isolate; min-height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 30px clamp(22px, 5vw, 76px) 24px;
+  background: #1b1520;
+}
+.photo, .shade, .grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.photo {
+  background-image: url('/mayur-gala-2PODhmrvLik-unsplash.webp');
+  background-size: cover; background-position: center 48%;
+  transform: scale(1.025); animation: photo-in 1.4s ease both;
+}
+.shade {
+  background:
+    linear-gradient(90deg, rgba(17,12,22,.78) 0%, rgba(17,12,22,.49) 48%, rgba(17,12,22,.22) 100%),
+    linear-gradient(0deg, rgba(17,12,22,.72) 0%, transparent 35%, rgba(17,12,22,.26) 100%);
+}
+.grain { opacity: .11; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"); }
+.topline, .bottomline { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand, .top-right, .bottomline { font-size: 10px; letter-spacing: .19em; font-weight: 700; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-dot { width: 7px; height: 7px; background: #ffb0a0; border-radius: 50%; box-shadow: 0 0 15px #ff9a91; }
+.top-right { color: rgba(255,255,255,.72); }
+.top-right span { color: #ffb1a4; font-size: 16px; margin-left: 6px; }
+.content { width: min(100%, 1100px); margin: auto; padding: 70px 0 86px; }
+.intro, .confession { max-width: 620px; animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 10px; font-weight: 700; letter-spacing: .2em; color: #ffd1c5; margin-bottom: 28px; }
+.eyebrow span { color: #ff9d91; font-size: 17px; }
+.tiny-label { margin: 0 0 12px; color: rgba(255,255,255,.72); font-size: 14px; letter-spacing: .08em; }
+h1 { margin: 0; font-size: clamp(58px, 8.6vw, 112px); line-height: .99; letter-spacing: -.065em; font-weight: 600; }
+h1 em { font-family: "Playfair Display", serif; font-weight: 500; color: #ffc0ae; letter-spacing: -.055em; }
+.subcopy { color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.8; margin: 26px 0 28px; max-width: 410px; }
+.reveal-button {
+  border: 1px solid rgba(255,255,255,.75); color: #21151b; background: #fff4ed;
+  border-radius: 999px; padding: 15px 17px 15px 24px; display: inline-flex; align-items: center;
+  gap: 35px; cursor: pointer; font-size: 13px; font-weight: 700; transition: .25s ease;
+  box-shadow: 0 10px 40px rgba(0,0,0,.16);
+}
+.reveal-button:hover { transform: translateY(-3px); background: #ffc9b8; box-shadow: 0 14px 45px rgba(255,165,147,.2); }
+.button-icon { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #f2b4a6; font-size: 18px; }
+.microcopy { color: rgba(255,255,255,.55); font-size: 11px; margin-top: 17px; letter-spacing: .04em; }
+.confession { max-width: 570px; }
+.heart-mark { color: #ffc0ae; font-size: 35px; margin-bottom: 12px; animation: heartbeat 1.5s ease-in-out infinite; }
+.confession h1 { font-size: clamp(56px, 7.7vw, 94px); }
+.love-line { margin: 23px 0 0; color: #ffc0ae; font-size: 14px; letter-spacing: .24em; font-weight: 700; }
+.love-line span { font-size: 18px; }
+.confession-copy { max-width: 430px; margin: 17px 0 16px; }
+.signature { font-family: "Playfair Display", serif; font-style: italic; font-size: 16px; color: #ffd2c7; }
+.signature span { font-family: sans-serif; font-style: normal; }
+.again-button { display: block; margin-top: 25px; background: transparent; border: 0; padding: 0; color: rgba(255,255,255,.65); cursor: pointer; font-size: 11px; letter-spacing: .08em; }
+.again-button:hover { color: #ffc0ae; }
+.bottomline { color: rgba(255,255,255,.56); font-size: 9px; }
+.bottom-heart { color: #ffb3a5; font-size: 13px; }
+.float-hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.float-hearts span { position: absolute; bottom: -35px; color: #ffd1c5; font-size: 23px; animation: drift 5.5s ease-in infinite; text-shadow: 0 0 20px rgba(255,177,164,.7); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes photo-in { from { transform: scale(1.08); filter: saturate(.7); } to { transform: scale(1.025); filter: saturate(1); } }
+@keyframes heartbeat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.13); } 30% { transform: scale(1); } }
+@keyframes drift { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .85; } 100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+
+@media (max-width: 640px) {
+  .scene { padding: 23px 22px 20px; }
+  .photo { background-position: 53% center; }
+  .shade { background: linear-gradient(90deg, rgba(17,12,22,.68), rgba(17,12,22,.38)), linear-gradient(0deg, rgba(17,12,22,.72), transparent 70%); }
+  .content { padding: 50px 0 62px; }
+  .eyebrow { font-size: 8px; margin-bottom: 24px; }
+  h1 { font-size: clamp(56px, 15vw, 78px); }
+  .subcopy { font-size: 14px; }
+  .bottomline { font-size: 7px; letter-spacing: .12em; }
+  .topline .brand, .top-right { font-size: 8px; }
+}
